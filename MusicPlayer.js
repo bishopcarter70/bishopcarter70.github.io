@@ -1,5 +1,4 @@
 // VARIABLES
-const NavToggle = document.getElementById("NavToggle");
 const searchInput = document.getElementById("SearchBeat");
 const Beat = document.getElementById("Beat")
 const PlayPauseBtn = document.getElementById("PlayPauseBtn")
@@ -16,9 +15,6 @@ let isPlaying = false;
 let cart = [];
 
                                         //EVENT LISTENERS
-NavToggle.addEventListener('click', ()=>{
-  popupMenu.style.display = "block"
-})
 searchInput.addEventListener('input', (event) => {
   const searchTerm = event.target.value;
   const filteredSongs = searchPlaylist(searchTerm);
@@ -49,10 +45,6 @@ ProgressBar.addEventListener('drag', () => {
 
 
                                           // FUNCTIONS
-function toggleMenu() {
-  const menu = document.getElementById('popupMenu');
-  menu.classList.toggle('open');
-}
 
 function loadBeat(currentSongIndex) {
   Beat.src = playlist[currentSongIndex].src;

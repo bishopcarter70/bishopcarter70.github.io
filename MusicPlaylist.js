@@ -225,6 +225,24 @@ const playlist = [
                 wav: 29.99,
                 trackouts: 99.99,}
   },
+  {
+    title: "SAINT",
+    genre: "TRAP",
+    src: "/Beats/Saint 80BPM Trap.mp3",
+    duration: "3:12",
+    licenses: { mp3: 14.99,
+                wav: 29.99,
+                trackouts: 99.99,}
+  },
+  {
+    title: "WALK THE LINE",
+    genre: "TRAP",
+    src: "/Beats/Walk The Line 80BPM Sexy Drill.mp3",
+    duration: "3:12",
+    licenses: { mp3: 14.99,
+                wav: 29.99,
+                trackouts: 99.99,}
+  },
 ];
 
 
