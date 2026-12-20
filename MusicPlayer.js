@@ -1,9 +1,12 @@
 // VARIABLES
+const hamburger = document.getElementById('hamburger');
+const navLinks = document.getElementById('nav-links');
 const searchInput = document.getElementById("SearchBeat");
 const Beat = document.getElementById("Beat")
 const PlayPauseBtn = document.getElementById("PlayPauseBtn")
 const PrevButton = document.getElementById("PrevBtn")
 const NextButton = document.getElementById("NextBtn")
+const ProgressBarContainer = document.getElementById("ProgressBarContainer")
 const ProgressBar = document.getElementById("ProgressBarFill");
 const TimeDisplay = document.getElementById("TimeDisplay");
 const DownloadBeatButton = document.getElementById("DownloadButton")
@@ -15,6 +18,9 @@ let isPlaying = false;
 let cart = [];
 
                                         //EVENT LISTENERS
+hamburger.addEventListener('click', () => {
+      navLinks.classList.toggle('active');
+});
 searchInput.addEventListener('input', (event) => {
   const searchTerm = event.target.value;
   const filteredSongs = searchPlaylist(searchTerm);
@@ -24,19 +30,24 @@ PlayPauseBtn.addEventListener('click', playPause);
 PrevButton.addEventListener('click', playPreviousBeat);
 NextButton.addEventListener('click', playNextBeat);
 Beat.addEventListener('timeupdate', () => {
-//    ProgressBar.value = Beat.currentTime;
-    displayTime(TimeDisplay, Beat.duration, Beat.currentTime);
-});
-Beat.addEventListener('ended', () => {
-    currentSongIndex++;
-    if (currentSongIndex < playlist.length) {
-        audio.src = playlist[currentSongIndex];
-        audio.play(); // Start the next song
+     if (Beat.duration) {
+    const progressPercent = (Beat.currentTime / Beat.duration) * 100;
+    ProgressBar.style.width = `${progressPercent}%`;
     }
 });
+Beat.addEventListener('ended', () => {
+    loadBeat(currentSongIndex++);
+    Beat.play();
+});
 
-ProgressBar.addEventListener('drag', () => {
-    Beat.currentTime = ProgressBarBar.value;
+ProgressBarContainer.addEventListener('click', (e) => {
+  const width = ProgressBarContainer.clientWidth;
+  const clickX = e.offsetX;
+  const duration = Beat.duration;
+
+  if (duration) {
+    Beat.currentTime = (clickX / width) * duration;
+  }
 });
 //CloseButton.addEventListener('click', function CloseModal() {
 //  LicenseModal.style.display = "none";
@@ -91,19 +102,7 @@ function playPreviousBeat() {
   PlayPauseBtn.innerHTML = '<span> || </span>';
 }
 
-function formatTime(seconds) {
-    const minutes = Math.floor(seconds / 60);
-    const secs = Math.floor(seconds % 60);
-    return `${minutes}:${secs < 10 ? '0' : ''}${secs}`;
-}
 
-function displayTime(element, totalDuration, currentTime) {
-    element.textContent = `${formatTime(currentTime)} / ${formatTime(totalDuration)}`;
-    // 1. Calculate percentage
-    const progressPercent = (currentTime / totalDuration) * 100;    
-    // 2. Update the visual progress bar
-    ProgressBar.style.width = `${progressPercent}%`;
-}
 
 function displayTracksFromPlaylist() {
   const BeatsPlaylist = document.getElementById("BeatsPlaylist")
@@ -271,7 +270,7 @@ function displayResults(results) {
 function playFromPlaylist() {
     BeatsPlaylist.addEventListener("click",(e) => {
         if(e.target.classList.contains("BeatTitle")) {
-          alert(e.target.innerHTML);
+          //alert(e.target.innerHTML);
           const indexNum = playlist.findIndex((element, index, arr) => { 
             if (element.title === e.target.innerText) {
               return true;

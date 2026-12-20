@@ -4,25 +4,30 @@
     <title>BishopGotBeats</title>
     <meta name="viewport" content="width=device-width initial-scale=1.0">
     <link rel="stylesheet" href="BishopGotBeats.css">
+    <script async src="https://www.googletagmanager.com/gtm.js?id=G-HYS7F6DCCV"></script>
+    <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    </script>
 </head>
 <header>
-    <div id="NavToggle" style="font-size: 2rem; margin-top: 2vh;">&#x2630;</div>
-    <nav id="popupMenu" class="nav-popup">
-        <button id="closeBtn" class="close-btn" onclick="closeModal()">✕ Close</button>
-        <ul class="nav-links">
+    <nav class="navbar">
+        <button id="hamburger" class="hamburger">&#x2630;</button>
+        <div id="Logo" onclick="window.location.href='index.html'"> 
+            <img src="BishopGotBeatsLogo59x65.png" style="margin-top: 1vh;">
+        </div>    
+        <ul class="nav-links" id="nav-links">
             <li><a href="index.html">Home</a></li>
-            <li><a href="About Me.html">About Me</a></li>
-            <li><a href="#">Licenses</a></li>
-            <li><a href="Testimonials.html">Testimonials</a></li>
+            <li><a href="About Me.html" target="_blank" rel="noopener noreferrer">About Me</a></li>
+            <li><a href="#" target="_blank" rel="noopener noreferrer">Licenses</a></li>
+            <li><a href="Testimonials.html" target="_blank" rel="noopener noreferrer">Testimonials</a></li>
         </ul>
+        <div id="CartContainer">
+            <div id="Cart">&#x1F6D2;</div>
+            <div id="CartQuantity">0</div>
+        </div>
     </nav>
-    <div id="Logo" onclick="window.location.href='index.html'"> 
-        <img src="BishopGotBeatsLogo59x65.png" style="margin-top: 1vh;">
-    </div>
-    <div id="CartContainer">
-        <div id="Cart">&#x1F6D2;</div>
-        <h1 id="CartQuantity">0</h1>
-    </div>
 </header>
 <body>
     <div id="CartPopUpContainer">
